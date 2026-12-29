@@ -1,0 +1,1 @@
+{"name":"semesteros-development-tests","private":true,"scripts":{"test":"node tests/core.test.cjs","test:ui":"node tests/ui.test.cjs"},"devDependencies":{"playwright":"^1.55.0"}}

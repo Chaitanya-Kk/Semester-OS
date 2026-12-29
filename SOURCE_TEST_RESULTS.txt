@@ -1,0 +1,7 @@
+PASS: core scheduling, date boundaries, weighted grade forecast, retrieval, weekly recap, backup schema
+PASS: reviewable AI proposal parser
+PASS: app-first export mode and deterministic weekly-practice deck
+PASS: static inspection confirmed LiteRT-LM imports are isolated from the common source set; Gradle dependency is conditional.
+PENDING: Gradle/Kotlin APK build and real Android installation (SDK and Gradle absent in this workspace).
+PENDING: Playwright UI integration (Chromium executable unavailable).
+PENDING: Android PDF/OCR, file pickers, insets, lifecycle, inference and actual device resource testing.

@@ -1,0 +1,30 @@
+# SemesterOS v0.2 — AI Studio build brief (read first)
+
+**Goal:** Compile, install and validate the first useful Android study app on my Android phone. Build the app itself FIRST. I will choose the local LLM and Hugging Face model later. Do not spend my limited time selecting or integrating models now.
+
+## Copy/paste prompt for Google AI Studio
+
+Act as the senior Android engineer responsible for completing an existing project, **SemesterOS v0.2**. Use the supplied source ZIP as the starting point; read README.md, AGENTS.md, PRODUCT_SPEC.md, MODEL_MANAGER_SPEC.md and source before any edit. This is not a request for a new generic app or website. Select the native Android app workflow. Preserve the app's source, offline-first architecture, mobile navigation, data schema and package ID. If the platform needs changes to source structure or UI, adapt only what is necessary; do not lose features.
+
+### My context
+I am entering a new academic semester and want a high SGPA. The app has editable academic targets and previous credit/grade-point fields, which I will configure privately. I will upload the real syllabus, lecture material and question banks. Do not invent subjects or grades. Validate on the connected Android device; observe Android version, available physical memory and free storage at test time.
+
+### Required work sequence — app first
+
+1. **Build the default Android app now.** It deliberately excludes the LiteRT-LM dependency and uses an export-only tutor mode by default. Use JDK 17/Android SDK/Gradle configuration as appropriate; generate or retain a Gradle wrapper. Start with normal `:app:assembleDebug`, not the experimental `-PsemesterLocalAi=true` build. Resolve actual Kotlin, manifest and Gradle errors; keep dependencies pinned. Do not download a model, ask for cloud/Hugging Face credentials or migrate to cloud infrastructure.
+2. **Test core experience in the native preview and on my Android phone.** Confirm the five screens: Today, Subjects, Recall, Tutor (export-only), Progress. Test subject/credits/units, tasks, study logs, daily recall, deterministic offline weekly drill, grade forecasts, manual JSON proposal import and Markdown export. Test real PDF/PPTX/DOCX/TXT/MD extraction, scanned PDF OCR and warnings; verify backup/restore and persistence through relaunch. Check Android 16 keyboard/insets and UI usability. Actually compile and run, do not claim that code existence or JS tests equal an installed working APK.
+3. **Return a first debug APK and install it through the native AI Studio device workflow or adb when available.** I can enable developer mode and approve debugging/pairing if needed. Do not publish to Google Play. First release must work in airplane mode without any login, model, cloud endpoint or token. Use the app ID `com.semesteros.app`; keep update signing continuity and backup real data before migrations. Report the actual APK path, build/test evidence, pass/fail/pending, and any limitations. Keep the source and wrapper available for handoff and subsequent updates.
+4. **After the core MVP is genuinely stable**, improve academic use: local daily and weekend reminders, deadline/calendar view, recurring tasks, source-grounded written-exam practice, weak topic tracking, study history and goal tracking. Use Product Spec release gates. Keep every important feature deterministic/functional without AI. Do not redirect this work to model selection before successful install.
+5. **Only in a subsequent stage**, introduce the Hugging Face model manager and a pluggable inference runtime described in MODEL_MANAGER_SPEC.md. The user decides which repo/weights to test. Support only compatible format/architecture/version (LiteRT-LM `.litertlm`, optional separate llama.cpp/GGUF adapter). Metadata first, explicit download consent, revision pinning, file-size/space/integrity checks, cancellation/resume, secured optional gated-model token, and one active model at a time. No default weight bundle, silent upload, irreversible cleanup, or assumed NPU support. The initial source includes an experimental segregated LiteRT backend; compile it only after the model-free core is accepted. Test actual local inference on this phone later. Optional cloud fallback must always be user-initiated and consented to.
+
+### Product quality criteria
+- App-first and offline-first, not AI-first. Users must not need any credentials, internet or LLM for essential study functionality. AI assists with generating/evaluating study content; it must not silently change the database or fabricate syllabus topics.
+- For exam preparation, structure per subject/unit/topic, upload and auto-convert documents into Markdown with page/slide boundaries, track coverage vs actual mastery, practice retrieval and prioritize weak areas. Explicitly warn where tables/equations/diagrams are poorly extracted. Provide export to other assistants and reviewed structured re-import.
+- Daily/weekly/semester continuity, credit-weighted grades and real task deadlines. Do not hard-code assumed Semester 6 credits or grading scheme. Ensure student can back up and transfer data independently of account or model.
+- No fake progress, UI filler, forced model setup, cloud-only features or untested claims. If major failures occur, report exact blocker and try a narrowly scoped fix. Do not discard the existing project.
+
+**Your immediate deliverable is the working model-free Android APK and test report, not a new architecture proposal or an LLM demo.** After that, ask me before beginning model-manager development.
+
+## Import instructions
+
+In Google AI Studio choose the Android/native project path. Provide the source archive using supported project import. If the builder won't directly unpack a ZIP, extract the folder and import via a private GitHub repository or your Android Studio/Codex workspace. Keep personal documents, API keys and model weights out of any repository. The local source is not yet Android-compiled; the JavaScript domain and static separation checks passed. The mobile mock test and on-device validations remain pending.
